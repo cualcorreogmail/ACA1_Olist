@@ -1,0 +1,388 @@
+{
+  "fuentes": [
+    {
+      "Tabla": "orders",
+      "Filas": 99441,
+      "Columnas": 8,
+      "Claves duplicadas": 0,
+      "Celdas vacías": 4908
+    },
+    {
+      "Tabla": "customers",
+      "Filas": 99441,
+      "Columnas": 5,
+      "Claves duplicadas": 0,
+      "Celdas vacías": 0
+    },
+    {
+      "Tabla": "order_items",
+      "Filas": 112650,
+      "Columnas": 7,
+      "Claves duplicadas": 0,
+      "Celdas vacías": 0
+    },
+    {
+      "Tabla": "sellers",
+      "Filas": 3095,
+      "Columnas": 4,
+      "Claves duplicadas": 0,
+      "Celdas vacías": 0
+    }
+  ],
+  "auditoria": [
+    {
+      "Regla (secuencial)": "Entrega confirmada",
+      "Excluidos": 2963,
+      "Restantes": 96478
+    },
+    {
+      "Regla (secuencial)": "Cuatro fechas interpretables",
+      "Excluidos": 22,
+      "Restantes": 96456
+    },
+    {
+      "Regla (secuencial)": "Cesta y destino enlazados",
+      "Excluidos": 0,
+      "Restantes": 96456
+    },
+    {
+      "Regla (secuencial)": "Secuencia temporal coherente",
+      "Excluidos": 62,
+      "Restantes": 96394
+    },
+    {
+      "Regla (secuencial)": "Aprobación en el periodo de estudio",
+      "Excluidos": 267,
+      "Restantes": 96127
+    }
+  ],
+  "periodos": [
+    {
+      "Periodo": "Entrenamiento",
+      "Pedidos": 63731,
+      "Retrasos": 4888,
+      "Tasa": 0.07669736862751252,
+      "Primera aprobación": "2017-01-05",
+      "Última aprobación": "2018-03-31"
+    },
+    {
+      "Periodo": "Validación",
+      "Pedidos": 6918,
+      "Retrasos": 437,
+      "Tasa": 0.06316854582249205,
+      "Primera aprobación": "2018-05-01",
+      "Última aprobación": "2018-05-31"
+    },
+    {
+      "Periodo": "Prueba",
+      "Pedidos": 12516,
+      "Retrasos": 599,
+      "Tasa": 0.04785874081176095,
+      "Primera aprobación": "2018-07-01",
+      "Última aprobación": "2018-08-29"
+    }
+  ],
+  "campos": [
+    "plazo_dias",
+    "horas_aprobacion",
+    "precio_brl",
+    "flete_brl",
+    "articulos",
+    "vendedores",
+    "interestatal",
+    "origen",
+    "destino",
+    "dia"
+  ],
+  "cupo_fijo": [
+    {
+      "Modelo": "Regresión logística",
+      "Cupo": 1252,
+      "Detectados": 200,
+      "Falsas alertas": 1052,
+      "Precisión": 0.1597444089456869,
+      "Sensibilidad": 0.333889816360601
+    },
+    {
+      "Modelo": "Random Forest",
+      "Cupo": 1252,
+      "Detectados": 62,
+      "Falsas alertas": 1190,
+      "Precisión": 0.04952076677316294,
+      "Sensibilidad": 0.10350584307178631
+    },
+    {
+      "Modelo": "Red neuronal MLP",
+      "Cupo": 1252,
+      "Detectados": 86,
+      "Falsas alertas": 1166,
+      "Precisión": 0.06869009584664537,
+      "Sensibilidad": 0.14357262103505844
+    }
+  ],
+  "cambio_periodo": [
+    {
+      "Periodo": "Entrenamiento",
+      "Mediana de plazo (días)": 24.0,
+      "Tasa de retraso": 0.07669736862751252
+    },
+    {
+      "Periodo": "Validación",
+      "Mediana de plazo (días)": 22.0,
+      "Tasa de retraso": 0.06316854582249205
+    },
+    {
+      "Periodo": "Prueba",
+      "Mediana de plazo (días)": 17.0,
+      "Tasa de retraso": 0.04785874081176095
+    }
+  ],
+  "sha256_modelos": "062630b47495c9679a78ccff273dc6ad282397e9c1ddf3300be959dc56d86baa",
+  "ganador": "Red neuronal MLP",
+  "ajustes": {
+    "Regresión logística": {
+      "config": "C=1.0",
+      "ap_validacion": 0.15478029882026653,
+      "umbral": 0.1662242717319302,
+      "iteraciones": null
+    },
+    "Random Forest": {
+      "config": "100 árboles · profundidad 12",
+      "ap_validacion": 0.13712692235742738,
+      "umbral": 0.18877065101187993,
+      "iteraciones": null
+    },
+    "Red neuronal MLP": {
+      "config": "Capas (24,)",
+      "ap_validacion": 0.17121695901236988,
+      "umbral": 0.16516423532381047,
+      "iteraciones": 16
+    }
+  },
+  "validacion": {
+    "Regresión logística": {
+      "AP": 0.15478029882026653,
+      "ROC_AUC": 0.7413467354142386,
+      "precision": 0.19508670520231214,
+      "sensibilidad": 0.30892448512585813,
+      "F1": 0.2391496899911426,
+      "exactitud": 0.8758311650766117,
+      "tasa_alertas": 0.10002891008962128,
+      "VP": 135,
+      "FP": 557,
+      "FN": 302,
+      "VN": 5924
+    },
+    "Random Forest": {
+      "AP": 0.13712692235742738,
+      "ROC_AUC": 0.7057669364101438,
+      "precision": 0.17052023121387283,
+      "sensibilidad": 0.2700228832951945,
+      "F1": 0.20903454384410983,
+      "exactitud": 0.8709164498409945,
+      "tasa_alertas": 0.10002891008962128,
+      "VP": 118,
+      "FP": 574,
+      "FN": 319,
+      "VN": 5907
+    },
+    "Red neuronal MLP": {
+      "AP": 0.17121695901236988,
+      "ROC_AUC": 0.7514643225736063,
+      "precision": 0.20520231213872833,
+      "sensibilidad": 0.32494279176201374,
+      "F1": 0.25155004428697963,
+      "exactitud": 0.8778548713501012,
+      "tasa_alertas": 0.10002891008962128,
+      "VP": 142,
+      "FP": 550,
+      "FN": 295,
+      "VN": 5931
+    }
+  },
+  "prueba": {
+    "Regresión logística": {
+      "AP": 0.13827430205060048,
+      "ROC_AUC": 0.7116913128829441,
+      "precision": 0.09275959804174182,
+      "sensibilidad": 0.6010016694490818,
+      "F1": 0.16071428571428573,
+      "exactitud": 0.6995845317992969,
+      "tasa_alertas": 0.31008309364014064,
+      "VP": 360,
+      "FP": 3521,
+      "FN": 239,
+      "VN": 8396
+    },
+    "Random Forest": {
+      "AP": 0.05282488739138927,
+      "ROC_AUC": 0.5578796749862677,
+      "precision": 0.04354280059376546,
+      "sensibilidad": 0.14691151919866444,
+      "F1": 0.06717557251908397,
+      "exactitud": 0.804729945669543,
+      "tasa_alertas": 0.1614733141578779,
+      "VP": 88,
+      "FP": 1933,
+      "FN": 511,
+      "VN": 9984
+    },
+    "Red neuronal MLP": {
+      "AP": 0.055489747285985394,
+      "ROC_AUC": 0.44349376453693423,
+      "precision": 0.05263157894736842,
+      "sensibilidad": 0.21035058430717862,
+      "F1": 0.0841964584029402,
+      "exactitud": 0.7810003195909236,
+      "tasa_alertas": 0.1912751677852349,
+      "VP": 126,
+      "FP": 2268,
+      "FN": 473,
+      "VN": 9649
+    }
+  },
+  "prevalencia": 0.04785874081176095,
+  "candidatos": [
+    {
+      "Familia": "Regresión logística",
+      "Configuración": "C=0.1",
+      "AP validación": 0.1486918021542338
+    },
+    {
+      "Familia": "Regresión logística",
+      "Configuración": "C=1.0",
+      "AP validación": 0.15478029882026653
+    },
+    {
+      "Familia": "Random Forest",
+      "Configuración": "100 árboles · profundidad 8",
+      "AP validación": 0.13179207738702564
+    },
+    {
+      "Familia": "Random Forest",
+      "Configuración": "100 árboles · profundidad 12",
+      "AP validación": 0.13712692235742738
+    },
+    {
+      "Familia": "Red neuronal MLP",
+      "Configuración": "Capas (24,)",
+      "AP validación": 0.17121695901236988
+    },
+    {
+      "Familia": "Red neuronal MLP",
+      "Configuración": "Capas (32, 12)",
+      "AP validación": 0.17088502467014335
+    }
+  ],
+  "dias": [
+    "Lunes",
+    "Martes",
+    "Miércoles",
+    "Jueves",
+    "Viernes",
+    "Sábado",
+    "Domingo"
+  ],
+  "estados": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+  ],
+  "eda_mensual": {
+    "2017-01": 0.02937062937062937,
+    "2017-02": 0.028083028083028084,
+    "2017-03": 0.046220133176654916,
+    "2017-04": 0.06540825285338016,
+    "2017-05": 0.03044826614040034,
+    "2017-06": 0.030225898822780782,
+    "2017-07": 0.027959237000261303,
+    "2017-08": 0.02869338392221959,
+    "2017-09": 0.04396924555502162,
+    "2017-10": 0.041432109885161,
+    "2017-11": 0.12213206491326245,
+    "2017-12": 0.07842791681353542,
+    "2018-01": 0.056247316444826105,
+    "2018-02": 0.13195939710858198,
+    "2018-03": 0.17205392085809537
+  },
+  "eda_plazo": {
+    "0–10": {
+      "n": 804,
+      "tasa": 0.10074626865671642
+    },
+    "11–20": {
+      "n": 17354,
+      "tasa": 0.07450731819753371
+    },
+    "21–30": {
+      "n": 33248,
+      "tasa": 0.08406520692974014
+    },
+    "31+": {
+      "n": 12325,
+      "tasa": 0.05833671399594321
+    }
+  },
+  "resumen_entradas": {
+    "plazo_dias": {
+      "0.0": 1.0,
+      "0.5": 24.0,
+      "0.99": 48.0,
+      "1.0": 154.0
+    },
+    "horas_aprobacion": {
+      "0.0": 0.0,
+      "0.5": 0.302,
+      "0.99": 86.911,
+      "1.0": 741.444
+    },
+    "precio_brl": {
+      "0.0": 2.29,
+      "0.5": 85.0,
+      "0.99": 970.0,
+      "1.0": 13440.0
+    },
+    "flete_brl": {
+      "0.0": 0.0,
+      "0.5": 16.71,
+      "0.99": 97.644,
+      "1.0": 1002.29
+    },
+    "articulos": {
+      "0.0": 1.0,
+      "0.5": 1.0,
+      "0.99": 3.0,
+      "1.0": 21.0
+    },
+    "vendedores": {
+      "0.0": 1.0,
+      "0.5": 1.0,
+      "0.99": 2.0,
+      "1.0": 5.0
+    }
+  }
+}
